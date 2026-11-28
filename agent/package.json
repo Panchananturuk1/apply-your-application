@@ -1,0 +1,14 @@
+{
+  "name": "apply-your-application-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Playwright agent that fills and optionally submits job applications from an apply-pack.json",
+  "scripts": {
+    "start": "node autoapply.mjs",
+    "login": "node autoapply.mjs --login"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}
