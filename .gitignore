@@ -35,3 +35,6 @@ yarn-error.log*
 /agent/results/
 /agent/apply-pack.json
 /agent/screenshots/
+
+.vercel
+.env*

@@ -1,7 +1,8 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import type { Profile } from '@/lib/types';
+import { STORAGE_KEYS } from '@/lib/profile';
+import type { Profile, ResumeFile } from '@/lib/types';
 
 interface Props {
   onParsed: (patch: Partial<Profile>, filename: string) => void;
@@ -14,6 +15,16 @@ interface ParseResult {
   text?: string;
   patch?: Partial<Profile>;
   error?: string;
+}
+
+/** Read a File into a base64 data URL so the bytes can be replayed at apply time. */
+function readDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error('Could not read that file'));
+    reader.readAsDataURL(file);
+  });
 }
 
 export default function ResumeUploader({ onParsed }: Props) {
@@ -33,6 +44,17 @@ export default function ResumeUploader({ onParsed }: Props) {
       setResult(data);
       if (data.ok && data.patch) {
         onParsed(data.patch, data.filename ?? file.name);
+        // Keep the bytes so one-click apply can attach this exact file.
+        try {
+          const stored: ResumeFile = {
+            name: file.name,
+            type: file.type || 'application/pdf',
+            dataUrl: await readDataUrl(file),
+          };
+          window.localStorage.setItem(STORAGE_KEYS.resumeData, JSON.stringify(stored));
+        } catch {
+          /* storage full or blocked - one-click apply will ask for an upload */
+        }
       }
     } catch (err) {
       setResult({

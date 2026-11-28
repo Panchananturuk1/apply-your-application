@@ -73,6 +73,35 @@ export type ApplicationStatus =
   | 'failed'
   | 'skipped';
 
+/** Per-card state for the one-click apply button. */
+export type OneClickState = 'idle' | 'busy' | 'applied' | 'manual' | 'failed';
+
+/** The resume bytes, kept in this browser only and sent with each apply. */
+export interface ResumeFile {
+  name: string;
+  type: string;
+  /** base64 data URL */
+  dataUrl: string;
+}
+
+/** Response shape of POST /api/apply. */
+export interface ApplyOutcome {
+  ok: boolean;
+  submitted: boolean;
+  status: 'applied' | 'assisted' | 'failed';
+  ats?: string;
+  atsLabel?: string;
+  message?: string;
+  error?: string;
+  detail?: string;
+}
+
+/** Settings for the "auto-apply all eligible" run. */
+export interface AutoApplySettings {
+  minScore: number;
+  limit: number;
+}
+
 export interface ApplicationRecord {
   id: string;
   jobId: string;

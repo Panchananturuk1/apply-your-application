@@ -102,4 +102,6 @@ export const STORAGE_KEYS = {
   search: 'applyjobs.search.v1',
   applications: 'applyjobs.applications.v1',
   resumeName: 'applyjobs.resumeName.v1',
+  resumeData: 'applyjobs.resumeData.v1',
+  autoApply: 'applyjobs.autoApply.v1',
 } as const;
